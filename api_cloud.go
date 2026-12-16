@@ -16187,6 +16187,133 @@ func (a *CloudAPIService) CloudServersModifyPackageCreateExecute(r ApiCloudServe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiCloudServersMonitoringEventsListRequest struct {
+	ctx context.Context
+	ApiService *CloudAPIService
+	id int32
+	page *int32
+}
+
+// A page number within the paginated result set.
+func (r ApiCloudServersMonitoringEventsListRequest) Page(page int32) ApiCloudServersMonitoringEventsListRequest {
+	r.page = &page
+	return r
+}
+
+func (r ApiCloudServersMonitoringEventsListRequest) Execute() (*PaginatedMonitoringEventList, *http.Response, error) {
+	return r.ApiService.CloudServersMonitoringEventsListExecute(r)
+}
+
+/*
+CloudServersMonitoringEventsList Method for CloudServersMonitoringEventsList
+
+List this server's monitoring alerts, newest first.
+
+ @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+ @param id A unique integer value identifying this virtual machine.
+ @return ApiCloudServersMonitoringEventsListRequest
+*/
+func (a *CloudAPIService) CloudServersMonitoringEventsList(ctx context.Context, id int32) ApiCloudServersMonitoringEventsListRequest {
+	return ApiCloudServersMonitoringEventsListRequest{
+		ApiService: a,
+		ctx: ctx,
+		id: id,
+	}
+}
+
+// Execute executes the request
+//  @return PaginatedMonitoringEventList
+func (a *CloudAPIService) CloudServersMonitoringEventsListExecute(r ApiCloudServersMonitoringEventsListRequest) (*PaginatedMonitoringEventList, *http.Response, error) {
+	var (
+		localVarHTTPMethod   = http.MethodGet
+		localVarPostBody     interface{}
+		formFiles            []formFile
+		localVarReturnValue  *PaginatedMonitoringEventList
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CloudAPIService.CloudServersMonitoringEventsList")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/cloud/servers/{id}/monitoring/events/"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterValueToString(r.id, "id")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	if r.page != nil {
+		parameterAddToHeaderOrQuery(localVarQueryParams, "page", r.page, "form", "")
+	}
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	if r.ctx != nil {
+		// API Key Authentication
+		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
+			if apiKey, ok := auth["tokenAuth"]; ok {
+				var key string
+				if apiKey.Prefix != "" {
+					key = apiKey.Prefix + " " + apiKey.Key
+				} else {
+					key = apiKey.Key
+				}
+				localVarHeaderParams["Authorization"] = key
+			}
+		}
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiCloudServersMonitoringRetrieveRequest struct {
 	ctx context.Context
 	ApiService *CloudAPIService
@@ -16200,7 +16327,7 @@ func (r ApiCloudServersMonitoringRetrieveRequest) Execute() (*ServerMonitoring, 
 /*
 CloudServersMonitoringRetrieve Method for CloudServersMonitoringRetrieve
 
-Show whether monitoring alerts are on for this server.
+Show whether monitoring alerts are on for this server and its usage alert thresholds.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id A unique integer value identifying this virtual machine.
@@ -16323,7 +16450,7 @@ func (r ApiCloudServersMonitoringUpdateRequest) Execute() (*ServerMonitoring, *h
 /*
 CloudServersMonitoringUpdate Method for CloudServersMonitoringUpdate
 
-Turn monitoring alerts on or off. Only an active server can change it.
+Turn monitoring alerts on or off and set usage alert thresholds. Omitted thresholds stay as they are; turning monitoring off clears them. Only an active server can change it.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param id A unique integer value identifying this virtual machine.

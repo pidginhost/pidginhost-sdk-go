@@ -27,7 +27,7 @@ type GatewayForwardWriteRequest struct {
 	Target GatewayForwardTargetRequest `json:"target"`
 	// IPv4 networks; empty means any source.
 	AllowedSources []string `json:"allowed_sources,omitempty"`
-	// Only false is accepted for now.
+	// Keep the client's address. True needs a server whose default route goes through this gateway, and is refused with the reason otherwise. Left out of a new forward, it is true whenever that holds.
 	PreserveClientIp *bool `json:"preserve_client_ip,omitempty"`
 	Enabled *bool `json:"enabled,omitempty"`
 	Comment *string `json:"comment,omitempty"`

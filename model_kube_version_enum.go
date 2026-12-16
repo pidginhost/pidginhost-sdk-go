@@ -16,19 +16,19 @@ import (
 	"fmt"
 )
 
-// KubeVersionEnum * `1.35.10` - 1.35.10 * `1.36.6` - 1.36.6
+// KubeVersionEnum * `1.35.11` - 1.35.11 * `1.36.7` - 1.36.7
 type KubeVersionEnum string
 
 // List of KubeVersionEnum
 const (
-	KUBEVERSIONENUM__1_35_10 KubeVersionEnum = "1.35.10"
-	KUBEVERSIONENUM__1_36_6 KubeVersionEnum = "1.36.6"
+	KUBEVERSIONENUM__1_35_11 KubeVersionEnum = "1.35.11"
+	KUBEVERSIONENUM__1_36_7 KubeVersionEnum = "1.36.7"
 )
 
 // All allowed values of KubeVersionEnum enum
 var AllowedKubeVersionEnumEnumValues = []KubeVersionEnum{
-	"1.35.10",
-	"1.36.6",
+	"1.35.11",
+	"1.36.7",
 }
 
 func (v *KubeVersionEnum) UnmarshalJSON(src []byte) error {

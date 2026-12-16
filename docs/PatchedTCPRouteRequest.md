@@ -6,7 +6,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Name** | Pointer to **string** |  | [optional] 
 **Namespace** | Pointer to **string** |  | [optional] 
-**Port** | Pointer to **int32** | External port to expose (blocked: 22, 6443, 50000, 50001) | [optional] 
+**Port** | Pointer to **int32** | External port to expose and open on the public IP firewall | [optional] 
 **BackendServiceName** | Pointer to **string** | Name of the backend Kubernetes Service | [optional] 
 **BackendServicePort** | Pointer to **int32** | Port of the backend Service | [optional] 
 **BackendNamespace** | Pointer to **string** | Namespace of the backend Service | [optional] [default to "default"]

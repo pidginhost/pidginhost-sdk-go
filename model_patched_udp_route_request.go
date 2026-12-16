@@ -18,11 +18,11 @@ import (
 // checks if the PatchedUDPRouteRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &PatchedUDPRouteRequest{}
 
-// PatchedUDPRouteRequest Serializer for UDPRoute resources with port validation.
+// PatchedUDPRouteRequest A Service route owns one public port for its protocol.
 type PatchedUDPRouteRequest struct {
 	Name *string `json:"name,omitempty"`
 	Namespace *string `json:"namespace,omitempty"`
-	// External port to expose
+	// External port to expose and open on the public IP firewall
 	Port *int32 `json:"port,omitempty"`
 	// Name of the backend Kubernetes Service
 	BackendServiceName *string `json:"backend_service_name,omitempty"`

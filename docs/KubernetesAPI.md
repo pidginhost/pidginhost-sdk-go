@@ -4497,7 +4497,7 @@ Name | Type | Description  | Notes
 
 ## KubernetesClustersToggleCloudVmAccessCreate
 
-> ToggleCloudVMAccessResponse KubernetesClustersToggleCloudVmAccessCreate(ctx, id).Execute()
+> ToggleCloudVMAccessResponse KubernetesClustersToggleCloudVmAccessCreate(ctx, id).ToggleCloudVMAccessRequest(toggleCloudVMAccessRequest).Execute()
 
 
 
@@ -4517,10 +4517,11 @@ import (
 
 func main() {
 	id := "id_example" // string | 
+	toggleCloudVMAccessRequest := *openapiclient.NewToggleCloudVMAccessRequest() // ToggleCloudVMAccessRequest |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.KubernetesAPI.KubernetesClustersToggleCloudVmAccessCreate(context.Background(), id).Execute()
+	resp, r, err := apiClient.KubernetesAPI.KubernetesClustersToggleCloudVmAccessCreate(context.Background(), id).ToggleCloudVMAccessRequest(toggleCloudVMAccessRequest).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `KubernetesAPI.KubernetesClustersToggleCloudVmAccessCreate``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
@@ -4546,6 +4547,7 @@ Other parameters are passed through a pointer to a apiKubernetesClustersToggleCl
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **toggleCloudVMAccessRequest** | [**ToggleCloudVMAccessRequest**](ToggleCloudVMAccessRequest.md) |  | 
 
 ### Return type
 
@@ -4557,7 +4559,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)

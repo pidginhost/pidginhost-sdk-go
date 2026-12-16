@@ -24,6 +24,12 @@ var _ MappedNullable = &ServerMonitoringRequest{}
 type ServerMonitoringRequest struct {
 	// Email the account when this server stops unexpectedly or its host stops responding. Free.
 	Enabled bool `json:"enabled"`
+	// Email when CPU usage stays above this percent for 10 minutes. Null turns it off.
+	CpuPercent NullableInt32 `json:"cpu_percent,omitempty"`
+	// Email when memory usage stays above this percent for 10 minutes. Null turns it off.
+	RamPercent NullableInt32 `json:"ram_percent,omitempty"`
+	// Email when outbound traffic stays above this many Mbps for 10 minutes. Null turns it off.
+	NetOutMbps NullableInt32 `json:"net_out_mbps,omitempty"`
 }
 
 type _ServerMonitoringRequest ServerMonitoringRequest
@@ -70,6 +76,132 @@ func (o *ServerMonitoringRequest) SetEnabled(v bool) {
 	o.Enabled = v
 }
 
+// GetCpuPercent returns the CpuPercent field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ServerMonitoringRequest) GetCpuPercent() int32 {
+	if o == nil || IsNil(o.CpuPercent.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.CpuPercent.Get()
+}
+
+// GetCpuPercentOk returns a tuple with the CpuPercent field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ServerMonitoringRequest) GetCpuPercentOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.CpuPercent.Get(), o.CpuPercent.IsSet()
+}
+
+// HasCpuPercent returns a boolean if a field has been set.
+func (o *ServerMonitoringRequest) HasCpuPercent() bool {
+	if o != nil && o.CpuPercent.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCpuPercent gets a reference to the given NullableInt32 and assigns it to the CpuPercent field.
+func (o *ServerMonitoringRequest) SetCpuPercent(v int32) {
+	o.CpuPercent.Set(&v)
+}
+// SetCpuPercentNil sets the value for CpuPercent to be an explicit nil
+func (o *ServerMonitoringRequest) SetCpuPercentNil() {
+	o.CpuPercent.Set(nil)
+}
+
+// UnsetCpuPercent ensures that no value is present for CpuPercent, not even an explicit nil
+func (o *ServerMonitoringRequest) UnsetCpuPercent() {
+	o.CpuPercent.Unset()
+}
+
+// GetRamPercent returns the RamPercent field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ServerMonitoringRequest) GetRamPercent() int32 {
+	if o == nil || IsNil(o.RamPercent.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.RamPercent.Get()
+}
+
+// GetRamPercentOk returns a tuple with the RamPercent field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ServerMonitoringRequest) GetRamPercentOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RamPercent.Get(), o.RamPercent.IsSet()
+}
+
+// HasRamPercent returns a boolean if a field has been set.
+func (o *ServerMonitoringRequest) HasRamPercent() bool {
+	if o != nil && o.RamPercent.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRamPercent gets a reference to the given NullableInt32 and assigns it to the RamPercent field.
+func (o *ServerMonitoringRequest) SetRamPercent(v int32) {
+	o.RamPercent.Set(&v)
+}
+// SetRamPercentNil sets the value for RamPercent to be an explicit nil
+func (o *ServerMonitoringRequest) SetRamPercentNil() {
+	o.RamPercent.Set(nil)
+}
+
+// UnsetRamPercent ensures that no value is present for RamPercent, not even an explicit nil
+func (o *ServerMonitoringRequest) UnsetRamPercent() {
+	o.RamPercent.Unset()
+}
+
+// GetNetOutMbps returns the NetOutMbps field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ServerMonitoringRequest) GetNetOutMbps() int32 {
+	if o == nil || IsNil(o.NetOutMbps.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.NetOutMbps.Get()
+}
+
+// GetNetOutMbpsOk returns a tuple with the NetOutMbps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *ServerMonitoringRequest) GetNetOutMbpsOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.NetOutMbps.Get(), o.NetOutMbps.IsSet()
+}
+
+// HasNetOutMbps returns a boolean if a field has been set.
+func (o *ServerMonitoringRequest) HasNetOutMbps() bool {
+	if o != nil && o.NetOutMbps.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetNetOutMbps gets a reference to the given NullableInt32 and assigns it to the NetOutMbps field.
+func (o *ServerMonitoringRequest) SetNetOutMbps(v int32) {
+	o.NetOutMbps.Set(&v)
+}
+// SetNetOutMbpsNil sets the value for NetOutMbps to be an explicit nil
+func (o *ServerMonitoringRequest) SetNetOutMbpsNil() {
+	o.NetOutMbps.Set(nil)
+}
+
+// UnsetNetOutMbps ensures that no value is present for NetOutMbps, not even an explicit nil
+func (o *ServerMonitoringRequest) UnsetNetOutMbps() {
+	o.NetOutMbps.Unset()
+}
+
 func (o ServerMonitoringRequest) MarshalJSON() ([]byte, error) {
 	toSerialize,err := o.ToMap()
 	if err != nil {
@@ -81,6 +213,15 @@ func (o ServerMonitoringRequest) MarshalJSON() ([]byte, error) {
 func (o ServerMonitoringRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["enabled"] = o.Enabled
+	if o.CpuPercent.IsSet() {
+		toSerialize["cpu_percent"] = o.CpuPercent.Get()
+	}
+	if o.RamPercent.IsSet() {
+		toSerialize["ram_percent"] = o.RamPercent.Get()
+	}
+	if o.NetOutMbps.IsSet() {
+		toSerialize["net_out_mbps"] = o.NetOutMbps.Get()
+	}
 	return toSerialize, nil
 }
 

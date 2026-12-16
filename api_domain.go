@@ -414,7 +414,7 @@ func (r ApiDomainDomainContactsCreateRequest) Execute() (*ContactsUpdateResponse
 /*
 DomainDomainContactsCreate Method for DomainDomainContactsCreate
 
-Update a contact on this domain using a saved DomainRegistrant.
+Update a contact from a saved registrant. The current address must confirm email changes.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param domain

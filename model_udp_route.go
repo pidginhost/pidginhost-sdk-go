@@ -20,12 +20,12 @@ import (
 // checks if the UDPRoute type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &UDPRoute{}
 
-// UDPRoute Serializer for UDPRoute resources with port validation.
+// UDPRoute A Service route owns one public port for its protocol.
 type UDPRoute struct {
 	Id int32 `json:"id"`
 	Name string `json:"name"`
 	Namespace *string `json:"namespace,omitempty"`
-	// External port to expose
+	// External port to expose and open on the public IP firewall
 	Port int32 `json:"port"`
 	// Name of the backend Kubernetes Service
 	BackendServiceName string `json:"backend_service_name"`

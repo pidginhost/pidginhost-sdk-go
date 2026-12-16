@@ -20,11 +20,11 @@ import (
 // checks if the TCPRouteRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TCPRouteRequest{}
 
-// TCPRouteRequest Serializer for TCPRoute resources with port validation.
+// TCPRouteRequest A Service route owns one public port for its protocol.
 type TCPRouteRequest struct {
 	Name string `json:"name"`
 	Namespace *string `json:"namespace,omitempty"`
-	// External port to expose (blocked: 22, 6443, 50000, 50001)
+	// External port to expose and open on the public IP firewall
 	Port int32 `json:"port"`
 	// Name of the backend Kubernetes Service
 	BackendServiceName string `json:"backend_service_name"`

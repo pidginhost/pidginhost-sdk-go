@@ -27,7 +27,7 @@ type GatewayForward struct {
 	PublicPorts GatewayPortRange `json:"public_ports"`
 	AllowedSources interface{} `json:"allowed_sources"`
 	Target GatewayForwardTarget `json:"target"`
-	// Always false: the target sees the gateway's address.
+	// True: the target sees the client's address. False: it sees the gateway's address.
 	PreserveClientIp bool `json:"preserve_client_ip"`
 	Enabled bool `json:"enabled"`
 	Comment string `json:"comment"`

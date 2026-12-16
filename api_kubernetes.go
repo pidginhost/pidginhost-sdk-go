@@ -1402,7 +1402,7 @@ func (r ApiKubernetesClustersHttproutesCreateRequest) Execute() (*HTTPRoute, *ht
 /*
 KubernetesClustersHttproutesCreate Method for KubernetesClustersHttproutesCreate
 
-Create new HTTPRoute
+Create a route to a Service with endpoints reachable on the cluster private network, such as pods on the host network. For ordinary pods, use kubectl or the chart to create a route to an Envoy Gateway Backend at the LoadBalancer Service IP.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param clusterId
@@ -4580,14 +4580,11 @@ func (r ApiKubernetesClustersPortForwardsCreateRequest) Execute() (*K8sPortForwa
 /*
 KubernetesClustersPortForwardsCreate Method for KubernetesClustersPortForwardsCreate
 
-Adds :class:`~account.iam_enforcement.IAMActionPermission` as an
-intersection with the route's existing permission classes (spec §6).
+Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24.
+Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.
 
-Detail routes (``self.detail``) defer the role/scope check to
-``has_object_permission`` so the account-scoped ``get_object`` answers 404
-for foreign IDs before any role denial; every other route enforces in
-``has_permission``. A detail action that never calls ``get_object`` would
-skip enforcement — the route probes pin the denial for each route.
+Choose a destination host other than the load balancer. The worker opens the public firewall port.
+Manage the generated Gateway route through this port forward.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param clusterId
@@ -4710,14 +4707,11 @@ func (r ApiKubernetesClustersPortForwardsDestroyRequest) Execute() (*http.Respon
 /*
 KubernetesClustersPortForwardsDestroy Method for KubernetesClustersPortForwardsDestroy
 
-Adds :class:`~account.iam_enforcement.IAMActionPermission` as an
-intersection with the route's existing permission classes (spec §6).
+Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24.
+Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.
 
-Detail routes (``self.detail``) defer the role/scope check to
-``has_object_permission`` so the account-scoped ``get_object`` answers 404
-for foreign IDs before any role denial; every other route enforces in
-``has_permission``. A detail action that never calls ``get_object`` would
-skip enforcement — the route probes pin the denial for each route.
+Choose a destination host other than the load balancer. The worker opens the public firewall port.
+Manage the generated Gateway route through this port forward.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param clusterId
@@ -4833,14 +4827,11 @@ func (r ApiKubernetesClustersPortForwardsListRequest) Execute() (*PaginatedK8sPo
 /*
 KubernetesClustersPortForwardsList Method for KubernetesClustersPortForwardsList
 
-Adds :class:`~account.iam_enforcement.IAMActionPermission` as an
-intersection with the route's existing permission classes (spec §6).
+Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24.
+Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.
 
-Detail routes (``self.detail``) defer the role/scope check to
-``has_object_permission`` so the account-scoped ``get_object`` answers 404
-for foreign IDs before any role denial; every other route enforces in
-``has_permission``. A detail action that never calls ``get_object`` would
-skip enforcement — the route probes pin the denial for each route.
+Choose a destination host other than the load balancer. The worker opens the public firewall port.
+Manage the generated Gateway route through this port forward.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param clusterId
@@ -4967,14 +4958,11 @@ func (r ApiKubernetesClustersPortForwardsPartialUpdateRequest) Execute() (*K8sPo
 /*
 KubernetesClustersPortForwardsPartialUpdate Method for KubernetesClustersPortForwardsPartialUpdate
 
-Adds :class:`~account.iam_enforcement.IAMActionPermission` as an
-intersection with the route's existing permission classes (spec §6).
+Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24.
+Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.
 
-Detail routes (``self.detail``) defer the role/scope check to
-``has_object_permission`` so the account-scoped ``get_object`` answers 404
-for foreign IDs before any role denial; every other route enforces in
-``has_permission``. A detail action that never calls ``get_object`` would
-skip enforcement — the route probes pin the denial for each route.
+Choose a destination host other than the load balancer. The worker opens the public firewall port.
+Manage the generated Gateway route through this port forward.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param clusterId
@@ -5097,14 +5085,11 @@ func (r ApiKubernetesClustersPortForwardsRetrieveRequest) Execute() (*K8sPortFor
 /*
 KubernetesClustersPortForwardsRetrieve Method for KubernetesClustersPortForwardsRetrieve
 
-Adds :class:`~account.iam_enforcement.IAMActionPermission` as an
-intersection with the route's existing permission classes (spec §6).
+Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24.
+Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.
 
-Detail routes (``self.detail``) defer the role/scope check to
-``has_object_permission`` so the account-scoped ``get_object`` answers 404
-for foreign IDs before any role denial; every other route enforces in
-``has_permission``. A detail action that never calls ``get_object`` would
-skip enforcement — the route probes pin the denial for each route.
+Choose a destination host other than the load balancer. The worker opens the public firewall port.
+Manage the generated Gateway route through this port forward.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param clusterId
@@ -5231,14 +5216,11 @@ func (r ApiKubernetesClustersPortForwardsUpdateRequest) Execute() (*K8sPortForwa
 /*
 KubernetesClustersPortForwardsUpdate Method for KubernetesClustersPortForwardsUpdate
 
-Adds :class:`~account.iam_enforcement.IAMActionPermission` as an
-intersection with the route's existing permission classes (spec §6).
+Request a TCP or UDP forward to the same port on an IPv4 address in the cluster's private /24.
+Ports 22, 80, 443, 6443, 50000 and 50001 cannot be forwarded.
 
-Detail routes (``self.detail``) defer the role/scope check to
-``has_object_permission`` so the account-scoped ``get_object`` answers 404
-for foreign IDs before any role denial; every other route enforces in
-``has_permission``. A detail action that never calls ``get_object`` would
-skip enforcement — the route probes pin the denial for each route.
+Choose a destination host other than the load balancer. The worker opens the public firewall port.
+Manage the generated Gateway route through this port forward.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param clusterId
@@ -7190,7 +7172,7 @@ func (r ApiKubernetesClustersTcproutesCreateRequest) Execute() (*TCPRoute, *http
 /*
 KubernetesClustersTcproutesCreate Method for KubernetesClustersTcproutesCreate
 
-Create new TCPRoute
+Create a route to a Service with endpoints reachable on the cluster private network, such as pods on the host network. For ordinary pods, use kubectl or the chart to create a route to an Envoy Gateway Backend at the LoadBalancer Service IP.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param clusterId
@@ -7315,8 +7297,8 @@ KubernetesClustersTcproutesDestroy Method for KubernetesClustersTcproutesDestroy
 
 ViewSet for managing TCPRoute resources.
 
-TCPRoutes expose TCP services through the Gateway on specific external ports.
-Reserved ports (22, 6443, 50000, 50001) cannot be exposed.
+TCPRoutes expose TCP services through the Gateway on specific external ports
+and open those ports on the load balancer firewall.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param clusterId
@@ -7434,8 +7416,8 @@ KubernetesClustersTcproutesList Method for KubernetesClustersTcproutesList
 
 ViewSet for managing TCPRoute resources.
 
-TCPRoutes expose TCP services through the Gateway on specific external ports.
-Reserved ports (22, 6443, 50000, 50001) cannot be exposed.
+TCPRoutes expose TCP services through the Gateway on specific external ports
+and open those ports on the load balancer firewall.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param clusterId
@@ -7687,8 +7669,8 @@ KubernetesClustersTcproutesRetrieve Method for KubernetesClustersTcproutesRetrie
 
 ViewSet for managing TCPRoute resources.
 
-TCPRoutes expose TCP services through the Gateway on specific external ports.
-Reserved ports (22, 6443, 50000, 50001) cannot be exposed.
+TCPRoutes expose TCP services through the Gateway on specific external ports
+and open those ports on the load balancer firewall.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param clusterId
@@ -7931,6 +7913,12 @@ type ApiKubernetesClustersToggleCloudVmAccessCreateRequest struct {
 	ctx context.Context
 	ApiService *KubernetesAPIService
 	id string
+	toggleCloudVMAccessRequest *ToggleCloudVMAccessRequest
+}
+
+func (r ApiKubernetesClustersToggleCloudVmAccessCreateRequest) ToggleCloudVMAccessRequest(toggleCloudVMAccessRequest ToggleCloudVMAccessRequest) ApiKubernetesClustersToggleCloudVmAccessCreateRequest {
+	r.toggleCloudVMAccessRequest = &toggleCloudVMAccessRequest
+	return r
 }
 
 func (r ApiKubernetesClustersToggleCloudVmAccessCreateRequest) Execute() (*ToggleCloudVMAccessResponse, *http.Response, error) {
@@ -7977,7 +7965,7 @@ func (a *KubernetesAPIService) KubernetesClustersToggleCloudVmAccessCreateExecut
 	localVarFormParams := url.Values{}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -7993,6 +7981,8 @@ func (a *KubernetesAPIService) KubernetesClustersToggleCloudVmAccessCreateExecut
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.toggleCloudVMAccessRequest
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {
@@ -8063,7 +8053,7 @@ func (r ApiKubernetesClustersUdproutesCreateRequest) Execute() (*UDPRoute, *http
 /*
 KubernetesClustersUdproutesCreate Method for KubernetesClustersUdproutesCreate
 
-Create new UDPRoute
+Create a route to a Service with endpoints reachable on the cluster private network, such as pods on the host network. For ordinary pods, use kubectl or the chart to create a route to an Envoy Gateway Backend at the LoadBalancer Service IP.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param clusterId
@@ -8188,7 +8178,8 @@ KubernetesClustersUdproutesDestroy Method for KubernetesClustersUdproutesDestroy
 
 ViewSet for managing UDPRoute resources.
 
-UDPRoutes expose UDP services through the Gateway on specific external ports.
+UDPRoutes expose UDP services through the Gateway on specific external ports
+and open those ports on the load balancer firewall.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param clusterId
@@ -8306,7 +8297,8 @@ KubernetesClustersUdproutesList Method for KubernetesClustersUdproutesList
 
 ViewSet for managing UDPRoute resources.
 
-UDPRoutes expose UDP services through the Gateway on specific external ports.
+UDPRoutes expose UDP services through the Gateway on specific external ports
+and open those ports on the load balancer firewall.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param clusterId
@@ -8558,7 +8550,8 @@ KubernetesClustersUdproutesRetrieve Method for KubernetesClustersUdproutesRetrie
 
 ViewSet for managing UDPRoute resources.
 
-UDPRoutes expose UDP services through the Gateway on specific external ports.
+UDPRoutes expose UDP services through the Gateway on specific external ports
+and open those ports on the load balancer firewall.
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
  @param clusterId
